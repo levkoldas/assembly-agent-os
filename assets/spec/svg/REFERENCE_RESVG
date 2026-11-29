@@ -1,0 +1,5 @@
+masking-clipPath-clip-path-with-transform librsvg 2.63.4 ignores the objectBoundingBox clip of a transformed element (renders the whole rotated 200x200 rect); resvg and ours clip to the rounded 0.2..0.8 box, then rotate
+masking-clipPath-mixed-clip-rule librsvg 2.63.4 fills the evenodd child's centre pentagon; CSS Masking 1 applies each child's own clip-rule before the union (resvg, ours)
+masking-clipPath-multiple-children librsvg 2.63.4 fills the evenodd star's centre pentagon once a second child is present; CSS Masking 1 applies each child's own clip-rule before the union (resvg, ours)
+masking-clipPath-overlapped-shapes-with-evenodd librsvg 2.63.4 applies evenodd to the union of the three circles (holes where they overlap); CSS Masking 1 applies clip-rule per child, so the union is three full discs (resvg, ours)
+masking-clipPath-transform-on-clipPath librsvg 2.63.4 renders nothing (consistent with applying transform="translate(100 -40) rotate(45)" inside objectBoundingBox units); resvg and ours apply it in user space: a diamond centred near (100, 101)

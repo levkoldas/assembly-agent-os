@@ -1,0 +1,31 @@
+Copyright notices for dav1d source files referenced by the native video codecs.
+The redistribution terms and disclaimer are in dav1d-COPYING.
+
+src/msac.c, src/x86/cdef_avx2.asm, src/cdef_apply_tmpl.c,
+src/lr_apply_tmpl.c, src/thread_task.c, src/lib.c:
+Copyright © 2018, VideoLAN and dav1d authors
+Copyright © 2018, Two Orioles, LLC
+
+src/x86/msac.asm:
+Copyright © 2019, VideoLAN and dav1d authors
+Copyright © 2019, Two Orioles, LLC
+
+src/refmvs.c:
+Copyright © 2020, VideoLAN and dav1d authors
+Copyright © 2020, Two Orioles, LLC
+
+src/x86/cdef_sse.asm:
+Copyright © 2018, VideoLAN and dav1d authors
+Copyright © 2018, Two Orioles, LLC
+Copyright © 2019, VideoLabs
+
+src/x86/ipred16_avx2.asm, src/x86/loopfilter16_avx2.asm,
+src/x86/mc16_avx2.asm:
+Copyright © 2021, VideoLAN and dav1d authors
+Copyright © 2021, Two Orioles, LLC
+
+src/x86/itx_avx2.asm, src/internal.h:
+Copyright © 2018-2021, VideoLAN and dav1d authors
+Copyright © 2018, Two Orioles, LLC
+
+All rights reserved.

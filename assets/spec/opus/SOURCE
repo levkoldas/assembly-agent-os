@@ -1,0 +1,35 @@
+Opus bitstream conformance corpus, updated for RFC 8251 section 11
+(RFC authors: Jean-Marc Valin and Koen Vos):
+https://www.rfc-editor.org/rfc/rfc8251.html#section-11
+
+The official Opus documentation (https://opus-codec.org/docs/#test-vectors)
+identifies this corpus and links the IETF 98 CODEC meeting contribution.
+IETF Datatracker lists the contribution as “Opus Vector Update”:
+https://datatracker.ietf.org/doc/materials-98-codec-opus-newvectors/
+Both downloads are byte-identical:
+  https://www.ietf.org/proceedings/98/slides/materials-98-codec-opus-newvectors-00.tar.gz
+  https://opus-codec.org/static/testvectors/opus_testvectors-rfc8251.tar.gz
+  SHA-256: 6b26a22f9ba87b2b836906a9bb7afec5f8e54d49553b1200382520ee6fedfa55
+
+The archive contains 12 .bit and 24 .dec files, with no separate copyright
+or license notice. The vectors are not bundled. Download either archive,
+check the SHA-256 above, and extract its `opus_newvectors` directory.
+Pass the absolute path to that directory to the test:
+
+  make opus-vectors-test OPUS_VECTORS=/path/to/opus_newvectors
+
+Use the original .bit and .dec files; no conversion is required.
+SHA1SUMS transcribes the RFC hashes for the bitstreams and the original PCM.
+
+The IETF Trust Legal Provisions v4 (§3.c) grant rights to distribute
+unmodified IETF Contributions or attributed, unmodified portions, to the
+extent the Trust holds those rights. §3.d does not grant general modification
+rights; §4 separately addresses Code Components. RFC 8251 publishes the
+hashes, not the vector bytes. No explicit upstream terms were found that
+identify the separate corpus as Code Components, establish rights to its
+audio inputs, or expressly permit repackaging. The license of the Opus
+reference implementation is not a license for this separate corpus.
+This notice records provenance, not a license grant.
+
+IETF Trust terms in effect when the RFC was published:
+https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf

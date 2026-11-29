@@ -1,0 +1,60 @@
+# Assembly build outputs
+*.o
+*.elf
+kernel.elf
+kernel.bin
+ap_tramp.bin
+/assets/cozette-full.inc
+/assets/cozette-full.inc.tmp
+# Host test, probe, bench and peer executables have no extension.
+tests/*
+!tests/*.*
+tests/*.o
+tests/*.d
+tests/*.d.tmp
+tests/*.fas
+tests/*.elf
+!tests/*/
+tests/*.gen.h
+tools/gen_*
+!tools/gen_*.c
+tools/layer_audit
+tools/flags_audit
+tools/fas_deps
+tools/cozette_strike
+tools/font_subset
+tools/disk_image
+lib/graphics/color_srgb_tables.inc
+__pycache__/
+*.pyc
+*.fas
+*.map
+*.sym
+*.lst
+*.d
+
+# Disk images, snapshots, and QEMU artifacts
+disk.img
+*.img
+*.raw
+*.qcow
+*.qcow2
+qemu.log
+*.log
+*.ppm
+*.sock
+core
+core.*
+gdb.txt
+.gdb_history
+
+# Screenshots and local codec comparison captures
+screenshots/
+/ref/
+/ours/
+
+# Editor/OS noise
+.DS_Store
+*.swp
+*.swo
+*~

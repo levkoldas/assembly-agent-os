@@ -1,0 +1,13 @@
+# Overhaul roadmap
+
+This page describes remaining implementation work. [Architecture](architecture.md#capability-coverage) owns the full capability set and [acceptance criteria](architecture.md#release-gates).
+
+| Area | Current boundary | Work and acceptance |
+| --- | --- | --- |
+| Large documents | [`mdoc_load`](../apps/notebook_doc.asm) reads directly into resident piece-tree chunks. It avoids a flat staging copy, but opening still loads the document and the first sync parses it. | Page pinned chunks and index nodes through storage and bound the work for visible lines. Edit, save, undo and redo a 10 MiB document with byte-exact recovery; demonstrate bounded residency and visible work on multi-gigabyte logical input. |
+| Editor views and anchors | [`editor_open_path`](../apps/app.asm) installs one active document and global caret/selection state. Undo and redo already walk retained roots. | Give each view its own caret, selection and layout state. Transform anchors across edits and test one view editing while another scrolls and a worker reads a pinned old root. |
+| Outline and shaping coverage | [`font.asm`](../lib/graphics/font.asm) handles TrueType, CFF and CFF2 outlines but rejects non-default `gvar` instances. [`shape.asm`](../lib/text/shape.asm) explicitly rejects variation selectors and runs requiring specialist shaping it does not implement. | Close the remaining coverage required by [Unicode and shaping](architecture.md#unicode-and-shaping). Compare glyph IDs, positions, clusters and raster output with independent references; keep unsupported inputs distinguishable from success. |
+| AV1/AV2 plane storage | [`av1_dec.inc`](../lib/media/av1_dec.inc) and [`av2_dec.inc`](../lib/media/av2_dec.inc) use u16 reference samples even for 8-bit content. | Implement the separate packed u8 storage required by the [video design](architecture.md#video-timelines-coding-and-presentation). Require conformance equality at both bit depths and report retained frame memory and conversion costs. |
+| AP write-protect coverage | [`cpu_load`](../platform/cpu.asm) sets `CR0.WP` on every CPU; the [boot probe](../tests/boot_probe.c) does not assert an AP fault on a write to read-only text. IRQ vector-state safety already has a different gate: `make irq-sse-audit`. | Add a diagnostic AP check that verifies the expected protection fault without adding a write attempt to production boot. |
+
+AV1 threading landed and its measured performance was accepted as-is. The numerical targets and the measurements are retained as historical evidence; the skipped load campaign is not a passing result. See [Verification](verification.md#historical-results).

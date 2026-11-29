@@ -1,0 +1,44 @@
+tests/media/bbb_1080p30_av1.webm and tests/media/bbb_1080p30_av1.ivf
+=====================================================================
+
+Big Buck Bunny excerpt
+(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+Licensed under Creative Commons Attribution 3.0 Unported:
+https://creativecommons.org/licenses/by/3.0/
+Attribution instructions: https://peach.blender.org/about/
+
+Modifications: excerpted from 01:00 to 01:12.5; retimed from 24 to
+30 fps for a 10-second clip. Video was re-encoded as AV1; audio was
+tempo-matched, downmixed to stereo and re-encoded as Opus. The IVF
+contains only the re-encoded video track.
+
+Source: the Blender Foundation's 1080p H.264 release, distributed as a
+ZIP archive:
+
+  URL     https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_1080p_h264.mov.zip
+  sha256  402d6625f614631627d518b931865c9c4aefbbf3b75ed0494672e77ff510666d  big_buck_bunny_1080p_h264.mov.zip
+  sha256  dc2146a2b1172def56730143ad80cd1825b7fad15f1fc9c23a4e7d01a741ac11  big_buck_bunny_1080p_h264.mov (unzipped)
+
+The source is 1920x1080 at 24 fps with 5.1 AAC audio.  The fixture is
+1080p at 30 fps with 300 distinct coded frames, so 12.5 s of the source
+(from 60 s) are retimed by 0.8 (no duplicated frames) and the audio is
+tempo-matched and downmixed to stereo for the stereo audio engine
+(decision recorded with the AV1 decode performance notes in
+docs/architecture.md):
+
+  ffmpeg -ss 60 -t 12.5 -i big_buck_bunny_1080p_h264.mov \
+         -filter:v setpts=PTS*0.8 -r 30 -filter:a atempo=1.25 -ac 2 -t 10 \
+         -c:v libsvtav1 -preset 6 -crf 35 -g 120 \
+         -svtav1-params tile-columns=1:tile-rows=1 \
+         -c:a libopus -b:a 128k bbb_1080p30_av1.webm
+  ffmpeg -i bbb_1080p30_av1.webm -map 0:v -c copy bbb_1080p30_av1.ivf
+
+Tools: ffmpeg n9.1, SVT-AV1 encoder v4.2.0, libopus (Arch packages).
+tile-columns / tile-rows are log2 values: 2 x 2 tiles.
+
+  sha256  688bfcb04252c1f4ae606af6cd213aa615becf476165ad067a51a09b0f811069  bbb_1080p30_av1.webm
+  sha256  dc486eaaf64c3420ede535375c444cb9deb34d47503194969bfeed15e42fc838  bbb_1080p30_av1.ivf
+
+The .ivf holds the video track alone (AV1, 300 frames, 30/1) for the host
+decode benchmark (make av1-speed); av1_decode_probe output on it is
+byte-identical to dav1d 1.5.5.

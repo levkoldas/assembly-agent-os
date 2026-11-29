@@ -1,0 +1,7 @@
+entities.json
+  The HTML Standard named character reference table, downloaded unmodified
+  from https://html.spec.whatwg.org/entities.json (WHATWG, CC BY 4.0).
+  tools/gen_markdown_data turns its 2125 semicolon-terminated names into the
+  entity table of lib/text/markdown_data.inc (CommonMark 0.31.2 section 2.5
+  "Entity and numeric character references" uses exactly this list).
+  Pinned by SHA-256 in the lib/text/markdown_data.inc Makefile rule.

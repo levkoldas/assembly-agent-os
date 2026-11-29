@@ -1,0 +1,11 @@
+Notebook probe fixtures (stored in disk.img by `make disk.img`, Makefile DISK_IMAGE_DOCS).
+
+fixture.md   hand-written Markdown: heading, bold, italic, code span, list, GFM table, fenced code.
+photo.jpg    320x200 synthetic picture (RGB gradient x*255/319, y*255/199, 128+100*sin(x/20);
+             yellow disc at (110,50)-(210,150); white 4 px square outline at (20,20)-(80,80)),
+             Pillow JPEG quality 90.
+photo.webp   the same picture, Pillow WebP (lossy) quality 80.
+anim.gif     3 frames 120x80, 4-colour palette (#101721, #72D9C6, #F07178, #E6EDF4), a 30x40
+             rectangle moving 35 px per frame, 200 ms per frame, loop forever (Pillow GIF writer).
+tone.wav     2 s, 48 kHz, stereo s16: 440 Hz sine, amplitude 12000 * (0.5 + 0.5 sin(2 pi 1.5 t)).
+drawing.svg  hand-written SVG 2 (rounded rect with stroke, a circle).

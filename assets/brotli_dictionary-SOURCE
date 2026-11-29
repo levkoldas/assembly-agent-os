@@ -1,0 +1,48 @@
+brotli_dictionary.bin contains DICT from RFC 7932, Appendix A:
+https://www.rfc-editor.org/rfc/rfc7932.html#appendix-A
+The RFC's hexadecimal representation is stored here as raw bytes.
+Length: 122,784 bytes. CRC-32: 0x5136cb04.
+SHA-256: 20e42eb1b511c21806d4d227d07e5dd06877d8ce7b3a817f378f313653f35c70
+
+The bytes also match kBrotliDictionaryData in the Brotli project's MIT-
+licensed dictionary.c, whose copyright and full project license are in
+brotli_dictionary-LICENSE:
+https://github.com/google/brotli/blob/v1.1.0/c/common/dictionary.c
+https://github.com/google/brotli/blob/v1.1.0/LICENSE
+
+For the RFC publication, the IETF Trust's list of Code Components includes
+"tables of values"; Appendix A is the hexadecimal value table for DICT.
+https://trustee.ietf.org/documents/trust-legal-provisions/code-components-list-3/
+https://trustee.ietf.org/wp-content/uploads/IETF-TLP-4.pdf
+
+RFC 7932 copyright notice:
+Copyright (c) 2016 IETF Trust and the persons identified as the document
+  authors. All rights reserved.
+
+IETF Trust v4 §4.c license for the extracted Code Component:
+Copyright (c) 2016 IETF Trust and the persons identified as authors of the
+code. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+* Neither the name of Internet Society, IETF or IETF Trust, nor the names
+  of specific contributors, may be used to endorse or promote products
+  derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS”
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

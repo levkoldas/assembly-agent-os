@@ -1,0 +1,46 @@
+AV1 conformance bitstreams used by the AV1 decoder conformance check.
+
+Source: the libaom test vector set listed in libaom test/test_vectors.cc
+(https://aomedia.googlesource.com/aom/+/refs/heads/main/test/test_vectors.cc),
+downloaded from https://storage.googleapis.com/aom-test-data/<name> together
+with the per-frame MD5 lists <name>.md5 produced by libaom's decoder.
+They are distributed by the Alliance for Open Media with libaom under the
+BSD 2-Clause licence (LICENSE) and the Alliance for Open Media Patent
+License 1.0 (../../../PATENTS, at the project root), both copied verbatim
+from the libaom repository.
+
+av1-1-b8-03-sizeup.ivf and av1-1-b8-03-sizedown.ivf are the published
+av1-1-b8-03-sizeup.mkv / -sizedown.mkv streams remuxed to IVF without
+re-encoding (ffmpeg -i X.mkv -c copy -f ivf X.ivf); their .md5 files are the
+published .mkv.md5 lists (frame names still say .mkv).
+
+Expected output: one frame per temporal unit (the highest spatial layer, AV1
+spec 7.18.1 note), film grain applied, 8-bit samples for BitDepth 8 and
+16-bit little-endian samples for BitDepth 10, monochrome as luma only -
+identical to `dav1d --alllayers 0 -o out.yuv`.
+
+aomenc-*.ivf are additional tool-coverage streams (superres, 128x128
+superblocks, loop restoration, palette + intra block copy, error resilience,
+quantizer matrices + delta q, tile groups, lossless, 10-bit, monochrome,
+switch frames, no order hints, real-time mode) encoded with the host libaom
+aomenc v3 from synthetic ffmpeg lavfi sources:
+  src8.y4m     testsrc2=size=352x288:rate=30, 12 frames, yuv420p
+  src10.y4m    mandelbrot=size=352x288:rate=30, 12 frames, yuv420p10le
+  screen8.y4m  testsrc=size=320x240:rate=30, 8 frames, yuv420p
+Their .md5 lists are the per-frame MD5s of `dav1d --alllayers 0` output,
+hashed in the libaom convention above (mid-grey chroma for monochrome).
+Encoder command lines:
+  aomenc-superres-fixed: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --superres-mode=1 --superres-denominator=12 --superres-kf-denominator=10
+  aomenc-superres-random: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --superres-mode=2
+  aomenc-sb128: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --sb-size=128 --enable-restoration=1
+  aomenc-screen-palette-intrabc: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf screen8.y4m --tune-content=screen --enable-palette=1 --enable-intrabc=1 --limit=8
+  aomenc-error-resilient: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --error-resilient=1
+  aomenc-qm-deltaq: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --enable-qm=1 --deltaq-mode=3 --enable-tpl-model=0
+  aomenc-tiles: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --tile-columns=2 --tile-rows=1 --num-tile-groups=3
+  aomenc-lossless: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --lossless=1 --limit=4
+  aomenc-b10-superres: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src10.y4m -b 10 --superres-mode=1 --superres-denominator=14
+  aomenc-b10-sb128-lr: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src10.y4m -b 10 --sb-size=128 --enable-restoration=1
+  aomenc-b10-mono: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src10.y4m -b 10 --monochrome
+  aomenc-sframe: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --sframe-dist=4 --sframe-mode=1
+  aomenc-noorder: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --enable-order-hint=0 --enable-ref-frame-mvs=0
+  aomenc-rt-speed: aomenc --limit=10 --cpu-used=4 --end-usage=q --cq-level=32 --ivf src8.y4m --rt --cpu-used=8

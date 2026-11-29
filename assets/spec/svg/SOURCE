@@ -1,0 +1,191 @@
+SVG conformance fixtures used by svg-test (tests/svg_test.c).
+
+Source
+  The resvg test suite, resvg v0.45.1:
+  https://github.com/linebender/resvg/archive/refs/tags/v0.45.1.tar.gz
+  (SHA-256 02915519b7409f43110f3cbdc5f87724efd58da1d8516914bdabf060c8a9a178),
+  directory resvg-0.45.1/crates/resvg/tests/tests/.
+  Each file is copied byte-for-byte; the name is the original path with "/"
+  replaced by "-" (<category>-<subdir>-<name>.svg).  References are rendered
+  with rsvg-convert, except for the fixtures listed in REFERENCE_RESVG,
+  whose reference is the suite's own resvg PNG (section "resvg references").
+
+Licence
+  resvg and its tests: "Licensed under either of Apache License, Version 2.0
+  or MIT license at your option" (README.md, Cargo.toml
+  license = "Apache-2.0 OR MIT"); copyright 2017 the Resvg Authors
+  (LICENSE-MIT). Used here under the MIT licence; see the accompanying
+  LICENSE-MIT, copied from https://github.com/linebender/resvg/blob/v0.45.1/LICENSE-MIT.
+
+Selection rule
+  Exactly 80 files, each read before selection, restricted to the static
+  SVG subset of lib/graphics/svg.asm: path data (all commands, implicit
+  repeats, relative forms, arcs), rect/circle/ellipse/line/polyline/polygon
+  (rx/ry, % lengths), g, defs, use (to shapes, groups, svg), symbol, nested
+  svg with viewBox/preserveAspectRatio, transform lists, presentation
+  attributes and style="", colours (named, #rgb, rgb()/rgba() with %,
+  currentColor), fill-rule, opacity (element and group), fill-/stroke-
+  opacity, stroke width/caps/joins/miterlimit/dasharray/dashoffset (%, em),
+  linear/radial gradients (gradientUnits, gradientTransform, spreadMethod,
+  href attribute and stop inheritance, stop-opacity, single/no stops),
+  clipPath (clipPathUnits, clip-rule, multiple children, clip-path on
+  clipPath, transform on clipPath), display/visibility, text/tspan (x/y/dx/dy
+  lists, font-family/size/weight/style, text-anchor, default xml:space).
+  Excluded: <style>/CSS selectors, filters, masks, patterns, markers,
+  images, DTD/entities, switch/systemLanguage, blend modes, isolation,
+  paint-order, context paints, textPath, letter/word spacing, writing-mode,
+  baseline-shift, text-decoration, textLength, font-variant/kerning/stretch,
+  bidi/Arabic/CJK text, colour fonts, transform-origin, hsl()/hsla(), focal
+  points outside r, fr, the overflow property, and tests whose title marks
+  the rendering as undefined.  Hard gradient discontinuities that fall on
+  pixel centres (equal stop offsets, radial repeat) are not selected: their
+  value at the jump is a sampling tie, not a conformance property.
+
+Files (14 shapes, 12 structure, 20 painting, 14 paint servers, 10 masking,
+10 text), name <- original path under crates/resvg/tests/tests/
+  shapes-rect-simple-case.svg <- shapes/rect/simple-case.svg
+  shapes-rect-rounded-rect.svg <- shapes/rect/rounded-rect.svg
+  shapes-rect-percentage-values-1.svg <- shapes/rect/percentage-values-1.svg
+  shapes-rect-rx-attribute-clamping.svg <- shapes/rect/rx-attribute-clamping.svg
+  shapes-circle-simple-case.svg <- shapes/circle/simple-case.svg
+  shapes-ellipse-percent-values.svg <- shapes/ellipse/percent-values.svg
+  shapes-line-with-transform.svg <- shapes/line/with-transform.svg
+  shapes-polyline-simple-case.svg <- shapes/polyline/simple-case.svg
+  shapes-path-M-A.svg <- shapes/path/M-A.svg
+  shapes-path-M-L-Z-A.svg <- shapes/path/M-L-Z-A.svg
+  shapes-path-M-A-trimmed.svg <- shapes/path/M-A-trimmed.svg
+  shapes-path-no-commawsp-between-and-after-arc-flags.svg <- shapes/path/no-commawsp-between-and-after-arc-flags.svg
+  shapes-path-M-C-S.svg <- shapes/path/M-C-S.svg
+  shapes-path-M-Q-T-rel.svg <- shapes/path/M-Q-T-rel.svg
+  structure-g-deeply-nested-groups.svg <- structure/g/deeply-nested-groups.svg
+  structure-style-attribute-simple-case.svg <- structure/style-attribute/simple-case.svg
+  structure-svg-preserveAspectRatio=xMidYMid.svg <- structure/svg/preserveAspectRatio=xMidYMid.svg
+  structure-svg-preserveAspectRatio=xMinYMin-slice.svg <- structure/svg/preserveAspectRatio=xMinYMin-slice.svg
+  structure-svg-viewBox-not-at-zero-pos.svg <- structure/svg/viewBox-not-at-zero-pos.svg
+  structure-svg-nested-svg-with-rect-and-viewBox-1.svg <- structure/svg/nested-svg-with-rect-and-viewBox-1.svg
+  structure-symbol-with-viewBox.svg <- structure/symbol/with-viewBox.svg
+  structure-transform-transform-list.svg <- structure/transform/transform-list.svg
+  structure-transform-rotate-at-position.svg <- structure/transform/rotate-at-position.svg
+  structure-use-indirect.svg <- structure/use/indirect.svg
+  structure-use-xlink-to-svg-element-with-viewBox.svg <- structure/use/xlink-to-svg-element-with-viewBox.svg
+  structure-use-with-currentColor.svg <- structure/use/with-currentColor.svg
+  painting-fill-#RGB-color.svg <- painting/fill/#RGB-color.svg
+  painting-fill-rgb-color-with-percentage-values.svg <- painting/fill/rgb-color-with-percentage-values.svg
+  painting-fill-rgba-0-127-0-0.5.svg <- painting/fill/rgba-0-127-0-0.5.svg
+  painting-fill-rule-evenodd.svg <- painting/fill-rule/evenodd.svg
+  painting-fill-opacity-half-opacity.svg <- painting/fill-opacity/half-opacity.svg
+  painting-fill-opacity-with-opacity.svg <- painting/fill-opacity/with-opacity.svg
+  painting-opacity-group-opacity.svg <- painting/opacity/group-opacity.svg
+  painting-opacity-mixed-group-opacity.svg <- painting/opacity/mixed-group-opacity.svg
+  painting-stroke-opacity-nested.svg <- painting/stroke-opacity/nested.svg
+  painting-stroke-width-percentage.svg <- painting/stroke-width/percentage.svg
+  painting-stroke-linecap-open-path-with-round.svg <- painting/stroke-linecap/open-path-with-round.svg
+  painting-stroke-linecap-open-path-with-square.svg <- painting/stroke-linecap/open-path-with-square.svg
+  painting-stroke-linejoin-bevel.svg <- painting/stroke-linejoin/bevel.svg
+  painting-stroke-miterlimit-valid-value.svg <- painting/stroke-miterlimit/valid-value.svg
+  painting-stroke-dasharray-odd-count.svg <- painting/stroke-dasharray/odd-count.svg
+  painting-stroke-dasharray-em-units.svg <- painting/stroke-dasharray/em-units.svg
+  painting-stroke-dasharray-percent-units.svg <- painting/stroke-dasharray/percent-units.svg
+  painting-stroke-dashoffset-negative-value.svg <- painting/stroke-dashoffset/negative-value.svg
+  painting-display-none-on-rect.svg <- painting/display/none-on-rect.svg
+  painting-visibility-hidden-on-group.svg <- painting/visibility/hidden-on-group.svg
+  paint-servers-linearGradient-gradientTransform.svg <- paint-servers/linearGradient/gradientTransform.svg
+  paint-servers-linearGradient-gradientUnits=userSpaceOnUse.svg <- paint-servers/linearGradient/gradientUnits=userSpaceOnUse.svg
+  paint-servers-linearGradient-spreadMethod=reflect.svg <- paint-servers/linearGradient/spreadMethod=reflect.svg
+  paint-servers-linearGradient-spreadMethod=repeat.svg <- paint-servers/linearGradient/spreadMethod=repeat.svg
+  paint-servers-linearGradient-attributes-via-xlink-href.svg <- paint-servers/linearGradient/attributes-via-xlink-href.svg
+  paint-servers-linearGradient-many-stops.svg <- paint-servers/linearGradient/many-stops.svg
+  paint-servers-linearGradient-single-stop.svg <- paint-servers/linearGradient/single-stop.svg
+  paint-servers-linearGradient-no-stops.svg <- paint-servers/linearGradient/no-stops.svg
+  paint-servers-radialGradient-default-attributes.svg <- paint-servers/radialGradient/default-attributes.svg
+  paint-servers-radialGradient-gradientTransform.svg <- paint-servers/radialGradient/gradientTransform.svg
+  paint-servers-radialGradient-spreadMethod=reflect.svg <- paint-servers/radialGradient/spreadMethod=reflect.svg
+  paint-servers-radialGradient-many-stops.svg <- paint-servers/radialGradient/many-stops.svg
+  paint-servers-stop-opacity-simple-case.svg <- paint-servers/stop-opacity/simple-case.svg
+  paint-servers-stop-offset-clamping.svg <- paint-servers/stop/offset-clamping.svg
+  masking-clip-rule-clip-rule=evenodd.svg <- masking/clip-rule/clip-rule=evenodd.svg
+  masking-clipPath-simple-case.svg <- masking/clipPath/simple-case.svg
+  masking-clipPath-clip-path-with-transform.svg <- masking/clipPath/clip-path-with-transform.svg
+  masking-clipPath-clipPathUnits=objectBoundingBox.svg <- masking/clipPath/clipPathUnits=objectBoundingBox.svg
+  masking-clipPath-multiple-children.svg <- masking/clipPath/multiple-children.svg
+  masking-clipPath-mixed-clip-rule.svg <- masking/clipPath/mixed-clip-rule.svg
+  masking-clipPath-overlapped-shapes-with-evenodd.svg <- masking/clipPath/overlapped-shapes-with-evenodd.svg
+  masking-clipPath-transform-on-clipPath.svg <- masking/clipPath/transform-on-clipPath.svg
+  masking-clipPath-clip-path-on-self.svg <- masking/clipPath/clip-path-on-self.svg
+  masking-clipPath-nested-clip-path.svg <- masking/clipPath/nested-clip-path.svg
+  text-text-simple-case.svg <- text/text/simple-case.svg
+  text-text-x-and-y-with-dx-and-dy.svg <- text/text/x-and-y-with-dx-and-dy.svg
+  text-tspan-mixed.svg <- text/tspan/mixed.svg
+  text-tspan-with-dy.svg <- text/tspan/with-dy.svg
+  text-font-weight-bold.svg <- text/font-weight/bold.svg
+  text-font-style-italic.svg <- text/font-style/italic.svg
+  text-font-family-serif.svg <- text/font-family/serif.svg
+  text-font-family-monospace.svg <- text/font-family/monospace.svg
+  text-font-size-simple-case.svg <- text/font-size/simple-case.svg
+  text-text-anchor-end-on-text.svg <- text/text-anchor/end-on-text.svg
+
+  text/text/x-and-y-with-dx-and-dy-lists.svg was replaced by
+  text/text/x-and-y-with-dx-and-dy.svg: librsvg 2.63.4 positions the glyphs
+  of per-character x/y/dx/dy lists differently from resvg.  Check: rsvg-convert -z 1.5 with a fontconfig file
+  limited to the suite's own fonts (crates/resvg/tests/fonts, Noto Sans as
+  sans-serif) against the suite PNG, flattened over white, compared with
+  ImageMagick "compare -metric AE -fuzz 25%": 4165 differing pixels for the
+  list case, 0 for the replacement (0 also for the other nine text
+  fixtures).
+
+resvg references
+  REFERENCE_RESVG lists "<fixture-name> <reason>" lines; for each of them
+  <fixture-name>.png is the suite PNG next to the original SVG
+  (crates/resvg/tests/tests/<path>.png, 300x300, 8-bit palette with tRNS,
+  rendered by resvg at 300 px width and losslessly optimised with oxipng
+  according to crates/resvg/tests/README.md), copied byte-for-byte:
+    masking-clipPath-clip-path-with-transform.png <- masking/clipPath/clip-path-with-transform.png
+    masking-clipPath-mixed-clip-rule.png <- masking/clipPath/mixed-clip-rule.png
+    masking-clipPath-multiple-children.png <- masking/clipPath/multiple-children.png
+    masking-clipPath-overlapped-shapes-with-evenodd.png <- masking/clipPath/overlapped-shapes-with-evenodd.png
+    masking-clipPath-transform-on-clipPath.png <- masking/clipPath/transform-on-clipPath.png
+  Evidence that librsvg 2.63.4 deviates on each (our render, rsvg-convert's
+  render and the resvg PNG viewed side by side at 300x300):
+  - multiple-children: CSS Masking Level 1 (W3C CR,
+    https://www.w3.org/TR/css-masking-1/) section 6.1: "When the clipPath
+    element contains multiple child elements, the silhouettes of the child
+    elements are logically OR'd together"; section 6.2: clip-rule selects
+    the algorithm "for a clipping region created with a graphics element",
+    i.e. per child.  The star child is evenodd, so its centre pentagon is
+    outside the clip except for the circle child.  resvg and ours leave the pentagon
+    empty around the dot; librsvg fills the whole star.
+  - mixed-clip-rule: same rule; the left (evenodd) star has an empty centre
+    in resvg and ours, librsvg fills it.
+  - overlapped-shapes-with-evenodd: clip-rule="evenodd" is inherited by
+    each circle and applied per child, so the union is three full discs
+    (resvg, ours); librsvg applies evenodd to all three together and cuts
+    holes where the circles overlap.
+  - clip-path-with-transform: the objectBoundingBox clip (rounded box
+    0.2..0.8) lies in the clipped element's user space, so it rotates with
+    the element: resvg and ours show a rounded diamond; librsvg shows the
+    whole rotated 200x200 rect cut by the viewport (an octagon), i.e. no
+    clip.
+  - transform-on-clipPath: the clipPath transform (translate(100 -40)
+    rotate(45)) applies in the user space of the referencing element on
+    top of the bounding-box mapping, giving the same rounded diamond as
+    the previous fixture in resvg and ours; librsvg renders nothing, which
+    is what applying the transform inside bounding-box units would give
+    (translate(100 -40) moves the clip 20000 px away).
+
+Reference accuracy
+  Neither reference is exact geometry; svg-test decides pure pixels that
+  miss its gate against the true geometry (definition adjudication, see
+  tests/svg_test.c).  Observed deviations:
+  - librsvg renders through cairo, which flattens curves at 0.1 px and
+    measures dash lengths on its flattened polyline: on an r = 70 circle
+    each chord is shorter than its arc by theta^2 / 24 ~ 4.8e-4 of its
+    length, so dash ends drift by ~0.2 px by the end of the circle.  In
+    the four dash fixtures rsvg's alpha deviates from the definition by up
+    to 43 / 255 at dash ends, while ours stays within 1.3 / 255.
+  - In M-C-S and M-Q-T-rel (stroked curves), rsvg's alpha deviates from
+    the definition by up to 27 / 255 and 32 / 255; ours by 1.1 and 7.4.
+  - The resvg suite PNGs hold only 16 alpha levels (0, 16, .. 240, 255).
+
+SHA256SUMS holds sha256sum output for the 80 SVG files, the 5 resvg PNGs
+and REFERENCE_RESVG (run from this directory); the svg-test Makefile rule
+verifies it before the run.

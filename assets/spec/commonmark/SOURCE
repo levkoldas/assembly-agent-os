@@ -1,0 +1,22 @@
+Markdown conformance examples used by markdown-test (tests/markdown_test.c).
+
+spec-0.31.2.json
+  The CommonMark 0.31.2 specification examples, downloaded unmodified from
+  https://spec.commonmark.org/0.31.2/spec.json (652 examples).
+  CommonMark specification, John MacFarlane, CC BY-SA 4.0.
+
+gfm-extensions.json
+  The table, strikethrough and autolink extension examples of the GitHub
+  Flavored Markdown specification, extracted from cmark-gfm test/spec.txt at
+  commit 828322d1ee4facdab56f0d3edccb13e9af90dcd2
+  (https://raw.githubusercontent.com/github/cmark-gfm/828322d1ee4facdab56f0d3edccb13e9af90dcd2/test/spec.txt,
+  SHA-256 7d8e5814befec287ac116786d81ff14e0adc9b13295b4494649e995408fd871c).
+  Extraction: every example whose opening fence is
+  "```````````````````````````````` example table|strikethrough|autolink"
+  becomes one object with the same fields as spec.json ("markdown", "html",
+  "example" = ordinal among all examples of spec.txt, "start_line",
+  "end_line", "section") plus "extension"; U+2192 is replaced by a tab as the
+  spec's own test runner does.  21 examples.
+  GitHub Flavored Markdown Spec, CC BY-SA 4.0.
+
+Both files are pinned by SHA-256 in the markdown-test Makefile rule.

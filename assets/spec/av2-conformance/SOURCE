@@ -1,0 +1,193 @@
+AV2 reference streams for the AV2 Main_420_10_IP0 decoder conformance check.
+
+Produced with the AV2 reference software AVM v1.0.0
+(https://github.com/AOMediaCodec/avm, tag v1.0.0, commit 966a7d7c), built
+with `cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTS=0 -DENABLE_DOCS=0` and
+`make avmenc avmdec`.  Every stream is an AVM encode of a synthetic ffmpeg
+lavfi source with this command, the stream's extra options appended last
+(a later option overrides an earlier one, e.g. --cpu-used, --qp):
+
+  avmenc --codec=av2 --profile=0 --bit-depth=BD --input-bit-depth=BD -w W -h H
+         --fps=30/1 --limit=N --end-usage=q --qp=100 --cpu-used=5 -D --obu
+         EXTRA -o NAME.obu SRC
+
+Sources (ffmpeg -f lavfi -i GRAPH -frames:v F -pix_fmt FMT SRC):
+
+  SRC                GRAPH                                              F FMT
+  t64_10.yuv         testsrc2=size=64x64:rate=30                        6 yuv420p10le
+  t98x66_10.yuv      testsrc2=size=98x66:rate=30                        4 yuv420p10le
+  t176_10.yuv        testsrc2=size=176x144:rate=30                      6 yuv420p10le
+  t176_8.yuv         testsrc2=size=176x144:rate=30                      6 yuv420p
+  m176_8.yuv         mandelbrot=size=176x144:rate=30                    6 yuv420p
+  scr176_8.yuv       testsrc=size=176x144:rate=30                       4 yuv420p
+  rot176_10.yuv      testsrc2=size=176x144:rate=30,rotate=a=0.03*n:c=black,scale=176x144
+                                                                        6 yuv420p10le
+  zoom176_10.yuv     testsrc2=size=352x288:rate=30,zoompan=z='1+0.02*on':d=1:s=176x144
+                                                                        6 yuv420p10le
+  noise176_10.yuv    testsrc2=size=176x144:rate=30,noise=alls=20:allf=t 4 yuv420p10le
+  static176_8.yuv    mandelbrot=size=176x144:rate=30,loop=loop=10:size=1:start=0[bg];
+                     testsrc2=size=24x24:rate=30[fg];[bg][fg]overlay=x='10+n*4':y=40
+                                                                        6 yuv420p
+  hold176_8.yuv      mandelbrot=size=176x144:rate=30,loop=loop=20:size=1:start=0[bg];
+                     testsrc2=size=24x24:rate=30[fg];[bg][fg]overlay=x='10+min(n\,2)*4':y=40
+                                                                        8 yuv420p
+  hold2_176_10.yuv   mandelbrot=size=176x144:rate=30,loop=loop=20:size=1:start=0[bg];
+                     testsrc2=size=24x24:rate=30[fg];
+                     [bg][fg]overlay=x='10+4*(min(n\,3)+clip(n-6\,0\,3))':y=40
+                                                                       12 yuv420p10le
+
+The first eight streams (10 frames of testsrc2 at 64x64/176x144/352x288
+yuv420p10le or mandelbrot 176x144 yuv420p as their sources):
+
+  intra_*            N=3, --kf-max-dist=0 (key frames only)
+  still_176x144_10b  N=1 (single picture)
+  mono_176x144_10b   N=3, --kf-max-dist=0 --monochrome
+  inter_*_10b        N=10 (key frame followed by inter/hidden frames)
+
+Tool-coverage streams (NAME, SRC, WxH, BD, N, EXTRA; then what the stream
+exercises.  Block-level tools were confirmed per syntax element by an AVM
+decoder built with CONFIG_ACCOUNTING, OBU types / frame types / sizes /
+global motion types from the decoded headers; sequence-level options
+(cropping, QM, explicit reference map, monotonic output) are named by the
+encoder option that sets them):
+
+  bru_inactive_8b            hold176_8.yuv    176x144  8 8  --lag-in-frames=0 --enable-bru=1
+      bru_inactive frames: the source holds still from its second frame on,
+      and once two references exist AVM codes each frame (5 of them) as a
+      backward reference update with all superblocks inactive (no tile
+      data); the decoder aliases the BRU reference frame's plane buffer
+  bru_inactive_alt_10b       hold2_176_10.yuv 176x144 10 12 --lag-in-frames=0 --enable-bru=1
+      bru_inactive frames in two still runs separated by motion; within a
+      run the BRU reference alternates between two frames (4 inactive
+      frames), each run followed by active inter frames
+  bru_lowdelay_8b            static176_8.yuv  176x144  8 5  --lag-in-frames=0 --enable-bru=1
+      backward reference update: bru_mode (inactive/support/active SBs)
+      (its source moves in every frame, so no frame is wholly inactive)
+  cdef_on_skip_10b           t176_10.yuv      176x144 10 3  --enable-cdef-on-skip-txfm=1 --enable-restoration=0
+      CDEF on skip blocks
+  crop_window_10b            t176_10.yuv      176x144 10 3  --enable-cropping-window=1 --crop-win-left-offset=2
+                             --crop-win-right-offset=4 --crop-win-top-offset=2 --crop-win-bottom-offset=6
+      sequence cropping window
+  error_resilient_switch_10b t176_10.yuv      176x144 10 4  --global-error-resilient=1 --frame-parallel=1
+      error resilience: every inter frame a switch frame (OBU_SWITCH)
+  explicit_refmap_10b        t176_10.yuv      176x144 10 4  --explicit-ref-frame-map=1 --enable-short-refresh-frame-flags=1
+      explicit reference frame map, short refresh_frame_flags
+  filmgrain_denoise_10b      noise176_10.yuv  176x144 10 3  --denoise-noise-level=20
+      film grain model estimated by the encoder's denoiser
+  filmgrain_test16_bs32_10b  t176_10.yuv      176x144 10 3  --film-grain-test=16 --film-grain-block-size=1
+      film grain test vector 16, 32x32 synthesis blocks
+  filmgrain_test1_10b        t176_10.yuv      176x144 10 3  --film-grain-test=1
+      film grain test vector 1 (film grain OBU), 16x16 blocks
+  gdf_ccso_sb_units_10b      t176_10.yuv      176x144 10 4  --gdf-unit-matches-sb=1 --ccso-unit-matches-sb=1
+      GDF / CCSO unit size = superblock size
+  global_motion_zoom_10b     zoom176_10.yuv   176x144 10 6  --enable-global-motion=1
+      global motion (ROTZOOM), warp causal / delta / extend, CWP, TIP mode
+  inter_176x144_8b           t176_8.yuv       176x144  8 6
+      8-bit inter coding (warp MV, OPFL, compound masks, BAWP, switchable filters)
+  interintra_warp_dip_10b    rot176_10.yuv    176x144 10 3  --cpu-used=1
+      interintra (smooth and wedge), warp interintra, DIP, CCTX, tx partitions
+  interintra_wedge_ist_10b   t176_10.yuv      176x144 10 3  --cpu-used=1
+      interintra wedge, IST, CCTX, tx partitions
+  intra_dip_ist_cctx_8b      m176_8.yuv       176x144  8 2  --kf-max-dist=0 --cpu-used=1
+      intra data-driven prediction (DIP), IST set selection, CCTX
+  intra_extpart_10b          t176_10.yuv      176x144 10 2  --kf-max-dist=0 --enable-ext-partitions=1
+                             --enable-uneven-4way-partitions=1 --max-pb-aspect-ratio=8
+      extended and uneven 4-way partitions
+  intra_idtx_nofsc_10b       t176_10.yuv      176x144 10 2  --kf-max-dist=0 --enable-fsc=0 --enable-idtx-intra=1
+      intra IDTX without forward skip coding
+  keyframes_10b              t176_10.yuv      176x144 10 6  --kf-max-dist=3
+      repeated key frames and sequence headers
+  lcr_ops_atlas_10b          t176_10.yuv      176x144 10 3  --enable-lcr=1 --enable-operating-point-sets=1 --enable-atlas=1
+      layer configuration record, operating point set and atlas OBUs
+  lossless_64x64_10b         t64_10.yuv        64x64  10 2  --lossless=1
+      lossless: Walsh-Hadamard, lossless tx size/type, intra/inter DPCM
+  lr_pcwiener_10b            zoom176_10.yuv   176x144 10 2  --kf-max-dist=0 --cpu-used=3 --enable-wiener-nonsep=0
+                             --enable-cdef=0 --enable-ccso=0 --enable-gdf=0 --qp=200
+      pixel-classified Wiener loop restoration, 10-bit
+  lr_pcwiener_8b             m176_8.yuv       176x144  8 2  --kf-max-dist=0 --cpu-used=3 --enable-wiener-nonsep=0
+                             --enable-cdef=0 --enable-ccso=0 --enable-gdf=0 --qp=160
+      pixel-classified Wiener loop restoration, 8-bit
+  lr_wienerns_10b            noise176_10.yuv  176x144 10 2  --cpu-used=3 --enable-cdef=0 --enable-ccso=0
+                             --enable-gdf=0 --qp=140
+      non-separable Wiener loop restoration
+  mono_inter_10b             t176_10.yuv      176x144 10 4  --monochrome
+      monochrome inter coding
+  monotonic_output_10b       t176_10.yuv      176x144 10 6  --enable-keyframe-filtering=0 --monotonic-output-order=1
+      monotonic output order
+  multi_frame_header_10b     t176_10.yuv      176x144 10 4  --enable-mfh-obu-signaling=1
+      multi-frame header OBU
+  no_cdf_update_10b          t176_10.yuv      176x144 10 4  --cdf-update-mode=0
+      disable_cdf_update
+  no_loop_filters_10b        t176_10.yuv      176x144 10 3  --enable-cdef=0 --enable-ccso=0 --enable-gdf=0
+                             --enable-deblocking=0 --enable-restoration=0
+      every in-loop filter off
+  odd_98x66_10b              t98x66_10.yuv     98x66  10 4
+      frame size not a multiple of 8
+  opfl_all_10b               t176_10.yuv      176x144 10 6  --enable-opfl-refine=2
+      optical flow refinement on every compound block
+  parity_hiding_10b          t176_10.yuv      176x144 10 3  --enable-tcq=0 --enable-parity-hiding=1
+      coefficient parity hiding
+  qm_10b                     t176_10.yuv      176x144 10 3  --enable-qm=1 --qm-min=0 --qm-max=8
+      quantizer matrices
+  ras_frame_10b              t176_10.yuv      176x144 10 6  --enable-sframe=1 --sframe-dist=3 --sframe-type=1
+      random access switch frame (OBU_RAS_FRAME)
+  resize_scaled_ref_10b      t176_10.yuv      176x144 10 4  --resize-mode=1 --resize-denominator=12
+      frame size change (176x144 key frame, 117x96 inter frames), scaled references
+  sb128_10b                  t176_10.yuv      176x144 10 3  --sb-size=128
+  sb256_10b                  t176_10.yuv      176x144 10 3  --sb-size=256
+      superblock sizes 128 / 256 (square split)
+  screen_inter_8b            scr176_8.yuv     176x144  8 4  --tune-content=screen --enable-intrabc-ext=1
+      screen content with inter frames: palette, intra block copy, TIP output frame
+  screen_intra_8b            scr176_8.yuv     176x144  8 2  --kf-max-dist=0 --tune-content=screen
+      screen content intra: palette, intra block copy
+  sef_output_10b             t176_10.yuv      176x144 10 6  --add-sef-for-output=1
+      show existing frame OBUs
+  segmentation_10b           t176_10.yuv      176x144 10 4  --aq-mode=1 --deltaq-mode=1 --enable-chroma-deltaq=1
+      segmentation with coded segment ids
+  sframe_10b                 t176_10.yuv      176x144 10 6  --enable-sframe=1 --sframe-dist=3
+      S-frame (OBU_SWITCH)
+  tcq_10b                    t176_10.yuv      176x144 10 4  --enable-tcq=1
+      trellis coded quantization on every frame
+  tiles_2x1_avgcdf_10b       t176_10.yuv      176x144 10 4  --sb-size=64 --tile-columns=1 --avg-cdf-type=1
+      2 tile columns, tile-based CDF averaging
+  tiles_2x2_nolf_10b         t176_10.yuv      176x144 10 3  --sb-size=64 --tile-columns=1 --tile-rows=1
+                             --disable-loopfilters-across-tiles=1
+      2x2 tiles, loop filters not across tiles
+  tiles_2x2_tg2_10b          t176_10.yuv      176x144 10 3  --sb-size=64 --tile-columns=1 --tile-rows=1 --num-tile-groups=2
+      2x2 tiles in two tile groups
+  tip_output_8b              t176_8.yuv       176x144  8 3  --qp=240
+      TIP frame as direct output (OBU_TIP) from two past references
+  tip_ref_only_10b           t176_10.yuv      176x144 10 6  --enable-tip=2
+      TIP frame only as reference
+  warp_rotate_10b            rot176_10.yuv    176x144 10 6  --enable-global-motion=1
+      global motion (ROTZOOM), local warp (causal, delta, extend), warp MV with
+      MVD, joint MVD scale, CWP, TIP mode
+
+  multiseq_mixed: three coded video sequences in one bitstream (64x64 10-bit,
+  98x66 10-bit, 176x144 8-bit), the concatenation
+      cat small_64_10b.obu odd_98x66_10b.obu inter_176x144_8b.obu
+  where small_64_10b is t64_10.yuv 64x64 10 6 (no extra options).
+
+avmenc v1.0.0 has no switch for superres, non-uniform tile spacing or bridge
+frames, and with these sources it produced no extended segment ids
+(--enable-ext-seg) or predicted segment ids; those are not covered.
+
+avmenc enables BRU only with --lag-in-frames=0 and a non-zero key frame
+distance, and sets the frame's bru_inactive flag only when every pixel of
+the frame equals its BRU reference source frame (active_region_detection,
+av2/encoder/encoder_utils.c), hence the still sources above.  That the
+bru_inactive streams reach the decoder's alias step (bru_alias in
+lib/media/av2_post.asm) was confirmed by counting breakpoint hits on it in
+tests/av2_decode_probe under gdb (5 and 4 frames); av2-frame-pool-test
+checks that their decode shares a plane buffer.
+
+The .obu files are Annex B length-delimited streams (avmenc --obu).  Each
+<stream>.obu.md5 lists the MD5 of every output frame, in output order, of
+
+  avmdec --codec=av2 --rawvideo --md5 -o 'NAME-%wx%h-%1' NAME.obu
+
+(planar Y,U,V; u16 little-endian for 10-bit, u8 for 8-bit, luma only for
+monochrome) with the frame index of each line renumbered 1..n.  The streams
+are our own encoder outputs; AVM is distributed under the BSD 3-Clause Clear
+licence (LICENSE) and the Alliance for Open Media Patent License 1.0
+(PATENTS), copied verbatim from the AVM repository.
